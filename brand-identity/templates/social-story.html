@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>ستوري — Digital Track</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #1e293b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  gap: 20px;
+}
+.story {
+  width: 1080px;
+  height: 1920px;
+  background: linear-gradient(180deg, #0A1F3D 0%, #0F2B5B 35%, #1E4A8C 65%, #3D6FD4 100%);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0,0,0,.4);
+  transform-origin: top center;
+}
+@media (max-width: 1120px) {
+  .story { transform: scale(0.35); margin-bottom: -1240px; }
+}
+
+.story::before {
+  content: '';
+  position: absolute;
+  width: 800px; height: 800px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.03);
+  top: -300px; left: -200px;
+}
+.story::after {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: rgba(6,182,212,.06);
+  bottom: -200px; right: -150px;
+}
+.dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,.06) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+.top-bar {
+  position: relative;
+  z-index: 2;
+  padding: 60px 60px 0;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.top-bar img {
+  width: 70px;
+}
+.top-bar .brand {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 20px;
+  color: white;
+  letter-spacing: .2em;
+  font-weight: 600;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  height: calc(100% - 200px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  text-align: center;
+}
+.content .big-logo {
+  width: 240px;
+  margin-bottom: 60px;
+}
+.content h1 {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 72px;
+  font-weight: 700;
+  color: white;
+  line-height: 1.35;
+  margin-bottom: 30px;
+}
+.content .accent {
+  width: 60px;
+  height: 4px;
+  background: #06B6D4;
+  border-radius: 2px;
+  margin-bottom: 40px;
+}
+.content p {
+  font-size: 36px;
+  color: rgba(255,255,255,.8);
+  line-height: 1.6;
+  margin-bottom: 60px;
+}
+.cta {
+  display: inline-block;
+  background: white;
+  color: #0F2B5B;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  padding: 20px 50px;
+  border-radius: 50px;
+}
+.swipe {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  color: rgba(255,255,255,.5);
+  font-size: 14px;
+  letter-spacing: .1em;
+  font-family: 'Montserrat', sans-serif;
+}
+.hint { color: #94a3b8; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<div class="story">
+  <div class="dots"></div>
+  <div class="top-bar">
+    <img src="../assets/logo-white.png" alt="DT">
+    <span class="brand">DIGITAL TRACK</span>
+  </div>
+  <div class="content">
+    <img class="big-logo" src="../assets/logo-white.png" alt="Digital Track">
+    <h1>نبرمج.<br>نسوّق.<br>ننمّي.</h1>
+    <div class="accent"></div>
+    <p>شريكك الرقمي<br>من الفكرة حتى النمو</p>
+    <div class="cta">تواصل معنا ←</div>
+  </div>
+  <div class="swipe">SWIPE UP ↑</div>
+</div>
+
+<p class="hint">الحجم: 1080×1920 بكسل — Instagram / Snapchat Story</p>
+
+</body>
+</html>

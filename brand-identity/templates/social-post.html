@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>منشور سوشيال — Digital Track</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Playfair+Display:wght@700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #1e293b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  gap: 20px;
+  font-family: 'Tajawal', sans-serif;
+}
+.controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.controls button {
+  padding: 8px 18px;
+  border: 2px solid #3D6FD4;
+  background: transparent;
+  color: #93B8F4;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 13px;
+}
+.controls button.active, .controls button:hover {
+  background: #3D6FD4;
+  color: white;
+}
+.post {
+  width: 1080px;
+  height: 1080px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0,0,0,.4);
+  transform-origin: top center;
+}
+@media (max-width: 1120px) {
+  .post { transform: scale(0.55); margin-bottom: -480px; }
+}
+@media (max-width: 620px) {
+  .post { transform: scale(0.32); margin-bottom: -730px; }
+}
+
+/* Variants */
+.post.general {
+  background: linear-gradient(160deg, #EFF5FD 0%, #D6E6FA 60%, #93B8F4 100%);
+}
+.post.tech {
+  background: linear-gradient(160deg, #0A1F3D 0%, #0F2B5B 50%, #1E4A8C 100%);
+}
+.post.marketing {
+  background: linear-gradient(160deg, #0F2B5B 0%, #1E4A8C 60%, #2D5BA8 100%);
+}
+.post.promo {
+  background: linear-gradient(135deg, #0F2B5B 0%, #3D6FD4 100%);
+}
+
+/* Decorations */
+.post::before {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.04);
+  top: -200px; right: -150px;
+}
+.post::after {
+  content: '';
+  position: absolute;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.03);
+  bottom: -100px; left: -100px;
+}
+.dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px;
+  text-align: center;
+}
+.content img {
+  width: 180px;
+  margin-bottom: 50px;
+}
+.post.general .content img { /* original colors */ }
+.post.tech .content img,
+.post.marketing .content img,
+.post.promo .content img { /* white version */ }
+.content h1 {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 24px;
+}
+.post.general .content h1 { color: #0F2B5B; }
+.post.tech .content h1 { color: #FFFFFF; }
+.post.marketing .content h1 { color: #FFFFFF; }
+.post.promo .content h1 { color: #FFFFFF; }
+
+.content p {
+  font-size: 32px;
+  line-height: 1.6;
+  margin-bottom: 50px;
+}
+.post.general .content p { color: #1E4A8C; }
+.post.tech .content p { color: #93B8F4; }
+.post.marketing .content p { color: #D6E6FA; }
+.post.promo .content p { color: rgba(255,255,255,.85); }
+
+.accent-line {
+  width: 80px;
+  height: 4px;
+  border-radius: 2px;
+  margin-bottom: 40px;
+}
+.post.general .accent-line { background: #3D6FD4; }
+.post.tech .accent-line { background: #06B6D4; }
+.post.marketing .accent-line { background: #10B981; }
+.post.promo .accent-line { background: white; }
+
+.footer-bar {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 36px 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 3;
+}
+.post.general .footer-bar { background: rgba(15,43,91,.06); }
+.post.tech .footer-bar,
+.post.marketing .footer-bar,
+.post.promo .footer-bar { background: rgba(0,0,0,.2); }
+
+.footer-bar .brand {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 18px;
+  letter-spacing: .25em;
+  font-weight: 600;
+}
+.post.general .footer-bar .brand { color: #1E4A8C; }
+.post.tech .footer-bar .brand,
+.post.marketing .footer-bar .brand,
+.post.promo .footer-bar .brand { color: rgba(255,255,255,.8); }
+
+.footer-bar .url {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+  letter-spacing: .1em;
+  direction: ltr;
+}
+.post.general .footer-bar .url { color: #3D6FD4; }
+.post.tech .footer-bar .url,
+.post.marketing .footer-bar .url,
+.post.promo .footer-bar .url { color: #5B8DEF; }
+
+.hint { color: #94a3b8; font-size: 13px; text-align: center; }
+</style>
+</head>
+<body>
+
+<div class="controls">
+  <button class="active" onclick="setVariant('general',this)">عام</button>
+  <button onclick="setVariant('tech',this)">برمجة</button>
+  <button onclick="setVariant('marketing',this)">تسويق</button>
+  <button onclick="setVariant('promo',this)">عرض</button>
+</div>
+
+<div class="post general" id="post">
+  <div class="dots"></div>
+  <div class="content">
+    <img id="postLogo" src="../assets/logo-transparent.png" alt="Digital Track">
+    <div class="accent-line"></div>
+    <h1>نبرمج. نسوّق. ننمّي.</h1>
+    <p>شريكك الرقمي من الفكرة<br>حتى النمو المستدام</p>
+  </div>
+  <div class="footer-bar">
+    <span class="brand">DIGITAL TRACK</span>
+    <span class="url">www.digitaltrack.sa</span>
+  </div>
+</div>
+
+<p class="hint">للتصدير: لقطة شاشة أو Ctrl+P بحجم 1080×1080 بكسل</p>
+
+<script>
+function setVariant(v, btn) {
+  const post = document.getElementById('post');
+  const logo = document.getElementById('postLogo');
+  post.className = 'post ' + v;
+  logo.src = v === 'general'
+    ? '../assets/logo-transparent.png'
+    : '../assets/logo-white.png';
+  document.querySelectorAll('.controls button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const texts = {
+    general: ['نبرمج. نسوّق. ننمّي.', 'شريكك الرقمي من الفكرة<br>حتى النمو المستدام'],
+    tech: ['حلول برمجية مخصصة', 'مواقع • تطبيقات • أنظمة ERP • SaaS'],
+    marketing: ['تسويق رقمي بعائد قابل للقياس', 'SEO • إعلانات • سوشيال ميديا • تحليلات'],
+    promo: ['ابدأ مشروعك الرقمي اليوم', 'استشارة مجانية — تواصل معنا الآن']
+  };
+  post.querySelector('h1').innerHTML = texts[v][0];
+  post.querySelector('p').innerHTML = texts[v][1];
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>فاتورة — Digital Track</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: #e2e8f0;
+  display: flex;
+  justify-content: center;
+  padding: 30px 20px;
+}
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  background: white;
+  box-shadow: 0 4px 24px rgba(0,0,0,.12);
+  position: relative;
+}
+.top-bar {
+  height: 4mm;
+  background: linear-gradient(90deg, #0F2B5B, #3D6FD4);
+}
+.header {
+  padding: 10mm 15mm 8mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.header img { width: 40mm; }
+.header .invoice-title {
+  text-align: left;
+  direction: ltr;
+}
+.header .invoice-title h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 22pt;
+  font-weight: 700;
+  color: #0F2B5B;
+  letter-spacing: .05em;
+}
+.header .invoice-title .ar {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 14pt;
+  color: #3D6FD4;
+  direction: rtl;
+  text-align: right;
+}
+.meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6mm;
+  padding: 0 15mm 8mm;
+}
+.meta-box {
+  background: #EFF5FD;
+  border-radius: 4px;
+  padding: 5mm 6mm;
+  font-size: 9pt;
+}
+.meta-box h3 {
+  font-size: 8pt;
+  color: #3D6FD4;
+  margin-bottom: 3mm;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  font-family: 'Montserrat', sans-serif;
+}
+.meta-box p { color: #334155; line-height: 1.7; }
+table.items {
+  width: calc(100% - 30mm);
+  margin: 0 15mm 8mm;
+  border-collapse: collapse;
+  font-size: 9pt;
+}
+table.items th {
+  background: #0F2B5B;
+  color: white;
+  padding: 3mm 4mm;
+  text-align: right;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 8pt;
+  letter-spacing: .03em;
+}
+table.items td {
+  padding: 3mm 4mm;
+  border-bottom: 1px solid #E2E8F0;
+  color: #334155;
+}
+table.items tr:nth-child(even) td { background: #F8FAFC; }
+.totals {
+  padding: 0 15mm;
+  display: flex;
+  justify-content: flex-end;
+}
+.totals table {
+  width: 70mm;
+  font-size: 9pt;
+  border-collapse: collapse;
+}
+.totals td {
+  padding: 2mm 3mm;
+  border-bottom: 1px solid #E2E8F0;
+}
+.totals td:last-child { text-align: left; direction: ltr; color: #334155; }
+.totals .grand td {
+  background: #0F2B5B;
+  color: white;
+  font-weight: 700;
+  font-size: 10pt;
+}
+.notes {
+  padding: 8mm 15mm;
+  font-size: 8pt;
+  color: #64748b;
+  line-height: 1.8;
+}
+.notes h4 { color: #1E4A8C; margin-bottom: 2mm; font-size: 9pt; }
+.footer {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 5mm 15mm;
+  border-top: 1px solid #E2E8F0;
+  display: flex;
+  justify-content: space-between;
+  font-size: 7.5pt;
+  color: #94a3b8;
+}
+.footer a { color: #3D6FD4; text-decoration: none; }
+@media print {
+  body { background: white; padding: 0; }
+  .page { box-shadow: none; }
+  .print-hint { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div>
+<div class="page">
+  <div class="top-bar"></div>
+  <div class="header">
+    <img src="../assets/logo-transparent.png" alt="Digital Track">
+    <div class="invoice-title">
+      <h1>INVOICE</h1>
+      <div class="ar">فاتورة ضريبية</div>
+    </div>
+  </div>
+
+  <div class="meta">
+    <div class="meta-box">
+      <h3>من / From</h3>
+      <p>
+        <strong>Digital Track</strong><br>
+        الرياض، المملكة العربية السعودية<br>
+        الرقم الضريبي: 3XXXXXXXXXX0003<br>
+        info@digitaltrack.sa
+      </p>
+    </div>
+    <div class="meta-box">
+      <h3>إلى / To</h3>
+      <p>
+        <strong>[اسم العميل]</strong><br>
+        [عنوان العميل]<br>
+        الرقم الضريبي: [رقم العميل]<br>
+        [email@client.com]
+      </p>
+    </div>
+    <div class="meta-box">
+      <h3>تفاصيل الفاتورة</h3>
+      <p>
+        رقم الفاتورة: <strong>DT-INV-2026-001</strong><br>
+        التاريخ: 01/07/2026<br>
+        تاريخ الاستحقاق: 31/07/2026
+      </p>
+    </div>
+    <div class="meta-box">
+      <h3>طريقة الدفع</h3>
+      <p>
+        تحويل بنكي<br>
+        البنك: [اسم البنك]<br>
+        IBAN: SA00 0000 0000 0000 0000 0000
+      </p>
+    </div>
+  </div>
+
+  <table class="items">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>الوصف / Description</th>
+        <th>الكمية</th>
+        <th>السعر</th>
+        <th>المجموع</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>تطوير موقع إلكتروني تجاري</td>
+        <td>1</td>
+        <td>15,000.00</td>
+        <td>15,000.00</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>إدارة حملات تسويق رقمي — شهر يوليو</td>
+        <td>1</td>
+        <td>5,000.00</td>
+        <td>5,000.00</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>صيانة ودعم فني شهري</td>
+        <td>1</td>
+        <td>2,000.00</td>
+        <td>2,000.00</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="totals">
+    <table>
+      <tr><td>المجموع الفرعي</td><td>22,000.00 SAR</td></tr>
+      <tr><td>ضريبة القيمة المضافة (15%)</td><td>3,300.00 SAR</td></tr>
+      <tr class="grand"><td>الإجمالي</td><td>25,300.00 SAR</td></tr>
+    </table>
+  </div>
+
+  <div class="notes">
+    <h4>ملاحظات</h4>
+    <p>• يرجى ذكر رقم الفاتورة عند التحويل البنكي.<br>
+    • الفاتورة صادرة وفقاً لمتطلبات هيئة الزكاة والضريبة والجمارك (ZATCA).<br>
+    • جميع المبالغ بالريال السعودي (SAR).</p>
+  </div>
+
+  <div class="footer">
+    <span>Digital Track — نبرمج. نسوّق. ننمّي.</span>
+    <span><a href="https://digitaltrack.sa">www.digitaltrack.sa</a> | +966 5X XXX XXXX</span>
+  </div>
+</div>
+<p class="print-hint" style="text-align:center;font-size:13px;color:#64748b;margin-top:16px;">
+  للطباعة: Ctrl+P → A4
+</p>
+</div>
+
+</body>
+</html>

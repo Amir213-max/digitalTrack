@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دليل الهوية البصرية — Digital Track</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="brand-tokens.css">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--dt-font-arabic);
+  background: var(--dt-gray-50);
+  color: var(--dt-gray-900);
+  line-height: 1.85;
+  font-size: 15px;
+}
+
+/* ── Header ── */
+.brand-header {
+  background: var(--dt-gradient-hero);
+  color: white;
+  padding: 48px 40px 56px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.brand-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 80%, rgba(91,141,239,.2) 0%, transparent 50%),
+              radial-gradient(circle at 80% 20%, rgba(6,182,212,.1) 0%, transparent 40%);
+}
+.brand-header .inner { position: relative; z-index: 1; }
+.brand-header img {
+  max-width: 220px;
+  margin-bottom: 24px;
+  filter: drop-shadow(0 8px 24px rgba(0,0,0,.25));
+}
+.brand-header h1 {
+  font-family: var(--dt-font-heading);
+  font-size: 13px;
+  letter-spacing: var(--dt-tracking-heading);
+  text-transform: uppercase;
+  opacity: .75;
+  margin-bottom: 8px;
+}
+.brand-header .title {
+  font-family: var(--dt-font-arabic);
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.brand-header .ver {
+  font-size: 13px;
+  opacity: .6;
+}
+
+/* ── Nav ── */
+.nav-bar {
+  background: var(--dt-navy-800);
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.nav-bar a {
+  color: rgba(255,255,255,.7);
+  text-decoration: none;
+  padding: 14px 16px;
+  font-size: 13px;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: .2s;
+}
+.nav-bar a:hover, .nav-bar a.active {
+  color: white;
+  border-bottom-color: var(--dt-blue-300);
+}
+
+/* ── Layout ── */
+.container { max-width: 960px; margin: 0 auto; padding: 32px 20px 80px; }
+
+.section {
+  background: white;
+  border-radius: var(--dt-radius-md);
+  padding: 32px 36px;
+  margin-bottom: 24px;
+  box-shadow: var(--dt-shadow-sm);
+}
+.section h2 {
+  font-family: var(--dt-font-arabic);
+  font-size: 22px;
+  color: var(--dt-navy-800);
+  border-bottom: 3px solid var(--dt-blue-400);
+  padding-bottom: 10px;
+  margin-bottom: 22px;
+}
+.section h3 {
+  font-size: 17px;
+  color: var(--dt-blue-600);
+  margin: 22px 0 12px;
+}
+.section p { margin-bottom: 12px; color: var(--dt-gray-700); }
+.section ul, .section ol { margin: 10px 24px 14px 0; color: var(--dt-gray-700); }
+.section li { margin-bottom: 6px; }
+
+/* ── Tagline ── */
+.tagline-box {
+  background: var(--dt-gradient-soft);
+  border-right: 4px solid var(--dt-blue-400);
+  padding: 24px 28px;
+  border-radius: var(--dt-radius-sm);
+  text-align: center;
+  margin: 20px 0;
+}
+.tagline-box .en {
+  font-family: var(--dt-font-heading);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: var(--dt-tracking-heading);
+  color: var(--dt-navy-800);
+  margin-bottom: 6px;
+}
+.tagline-box .ar {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--dt-blue-600);
+}
+
+/* ── Values Grid ── */
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+.value-card {
+  background: var(--dt-blue-50);
+  border: 1px solid var(--dt-blue-100);
+  border-radius: var(--dt-radius-sm);
+  padding: 18px;
+  text-align: center;
+}
+.value-card .icon { font-size: 28px; margin-bottom: 8px; }
+.value-card strong { display: block; color: var(--dt-navy-800); margin-bottom: 4px; }
+.value-card span { font-size: 13px; color: var(--dt-gray-500); }
+
+/* ── Color Swatches ── */
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+.swatch {
+  border-radius: var(--dt-radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--dt-gray-200);
+}
+.swatch .color { height: 72px; }
+.swatch .info {
+  padding: 10px 12px;
+  background: white;
+  font-size: 12px;
+}
+.swatch .info strong { display: block; color: var(--dt-gray-900); }
+.swatch .info code { color: var(--dt-gray-500); font-size: 11px; }
+
+.gradient-bar {
+  height: 60px;
+  border-radius: var(--dt-radius-sm);
+  background: var(--dt-gradient-primary);
+  margin: 16px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-family: var(--dt-font-heading);
+  font-size: 12px;
+  letter-spacing: .1em;
+}
+
+/* ── Typography ── */
+.type-sample { margin: 16px 0; padding: 20px; background: var(--dt-gray-50); border-radius: var(--dt-radius-sm); }
+.type-sample .label { font-size: 11px; color: var(--dt-gray-400); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .08em; }
+.type-playfair { font-family: var(--dt-font-display); font-size: 36px; font-weight: 700; color: var(--dt-navy-800); }
+.type-montserrat { font-family: var(--dt-font-heading); font-size: 14px; font-weight: 600; letter-spacing: var(--dt-tracking-logo); color: var(--dt-blue-400); }
+.type-inter { font-family: var(--dt-font-body); font-size: 15px; color: var(--dt-gray-700); }
+.type-tajawal { font-family: var(--dt-font-arabic); font-size: 18px; font-weight: 500; color: var(--dt-gray-700); }
+
+/* ── Logo Usage ── */
+.logo-showcase {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 18px 0;
+}
+.logo-box {
+  border-radius: var(--dt-radius-sm);
+  padding: 32px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 160px;
+}
+.logo-box.light { background: white; border: 1px solid var(--dt-gray-200); }
+.logo-box.dark { background: var(--dt-navy-900); }
+.logo-box.gradient { background: var(--dt-gradient-primary); }
+.logo-box img { max-width: 160px; max-height: 120px; object-fit: contain; }
+.logo-box .caption {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: var(--dt-gray-500);
+  text-align: center;
+  margin-top: -8px;
+}
+
+.dont-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.dont-card {
+  border: 2px dashed #fca5a5;
+  border-radius: var(--dt-radius-sm);
+  padding: 16px;
+  text-align: center;
+  background: #fef2f2;
+  font-size: 12px;
+  color: #991b1b;
+}
+.dont-card .x { font-size: 20px; margin-bottom: 6px; }
+
+/* ── Buttons ── */
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0; }
+.btn {
+  font-family: var(--dt-font-heading);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 13px 28px;
+  border-radius: 8px;
+  border: none;
+  cursor: default;
+}
+.btn-primary {
+  background: var(--dt-gradient-primary);
+  color: white;
+}
+.btn-secondary {
+  background: transparent;
+  border: 2px solid var(--dt-blue-400);
+  color: var(--dt-blue-400);
+}
+.btn-ghost {
+  background: var(--dt-blue-50);
+  color: var(--dt-blue-600);
+}
+
+/* ── Templates Links ── */
+.templates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+.template-link {
+  display: block;
+  background: var(--dt-gradient-soft);
+  border: 1px solid var(--dt-blue-100);
+  border-radius: var(--dt-radius-sm);
+  padding: 20px;
+  text-decoration: none;
+  color: var(--dt-navy-800);
+  transition: .2s;
+}
+.template-link:hover {
+  border-color: var(--dt-blue-400);
+  box-shadow: var(--dt-shadow-md);
+  transform: translateY(-2px);
+}
+.template-link .icon { font-size: 28px; margin-bottom: 8px; }
+.template-link strong { display: block; margin-bottom: 4px; }
+.template-link span { font-size: 12px; color: var(--dt-gray-500); }
+
+/* ── Table ── */
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+th { background: var(--dt-navy-800); color: white; padding: 11px 14px; text-align: right; }
+td { padding: 10px 14px; border: 1px solid var(--dt-gray-200); vertical-align: top; }
+tr:nth-child(even) { background: var(--dt-gray-50); }
+
+.highlight {
+  background: var(--dt-blue-50);
+  border-right: 4px solid var(--dt-blue-400);
+  padding: 16px 20px;
+  border-radius: var(--dt-radius-sm);
+  margin: 16px 0;
+}
+
+.footer {
+  background: var(--dt-navy-900);
+  color: rgba(255,255,255,.6);
+  text-align: center;
+  padding: 20px;
+  font-size: 13px;
+}
+
+@media print {
+  .nav-bar { display: none; }
+  .section { box-shadow: none; border: 1px solid #ddd; page-break-inside: avoid; }
+  body { background: white; }
+}
+@media (max-width: 600px) {
+  .logo-showcase { grid-template-columns: 1fr; }
+  .brand-header .title { font-size: 24px; }
+}
+</style>
+</head>
+<body>
+
+<header class="brand-header">
+  <div class="inner">
+    <img src="assets/logo-transparent.png" alt="Digital Track Logo">
+    <h1>Brand Identity Guidelines</h1>
+    <div class="title">دليل الهوية البصرية</div>
+    <div class="ver">الإصدار 1.0 — يوليو 2026</div>
+  </div>
+</header>
+
+<nav class="nav-bar">
+  <a href="#brand">العلامة</a>
+  <a href="#logo">الشعار</a>
+  <a href="#colors">الألوان</a>
+  <a href="#typography">الخطوط</a>
+  <a href="#elements">العناصر</a>
+  <a href="#voice">الصوت</a>
+  <a href="#social">السوشيال</a>
+  <a href="#templates">القوالب</a>
+</nav>
+
+<div class="container">
+
+<!-- 1. Brand Foundation -->
+<section class="section" id="brand">
+  <h2>1. أساس العلامة التجارية</h2>
+
+  <table>
+    <tr><th>العنصر</th><th>المحتوى</th></tr>
+    <tr><td>الاسم الإنجليزي</td><td><strong>Digital Track</strong></td></tr>
+    <tr><td>الاسم العربي</td><td><strong>ديجيتال تراك</strong></td></tr>
+    <tr><td>النشاط</td><td>تطوير البرمجيات والتسويق الإلكتروني</td></tr>
+    <tr><td>الموقع</td><td>www.digitaltrack.sa</td></tr>
+    <tr><td>البريد</td><td>info@digitaltrack.sa</td></tr>
+  </table>
+
+  <div class="tagline-box">
+    <div class="en">Code. Market. Grow.</div>
+    <div class="ar">نبرمج. نسوّق. ننمّي.</div>
+  </div>
+
+  <h3>رسالة العلامة</h3>
+  <p>نمكّن الشركات السعودية من التحول الرقمي عبر حلول برمجية مخصصة وتسويق رقمي قابل للقياس، بفريق محلي يفهم السوق ويتحدث لغة عملائه.</p>
+
+  <h3>قيم العلامة</h3>
+  <div class="values-grid">
+    <div class="value-card"><div class="icon">🛡️</div><strong>الثقة</strong><span>شفافية في الأرقام والنتائج</span></div>
+    <div class="value-card"><div class="icon">💡</div><strong>الابتكار</strong><span>تقنيات حديثة وذكاء اصطناعي</span></div>
+    <div class="value-card"><div class="icon">🔗</div><strong>التكامل</strong><span>برمجة + تسويق = شريك واحد</span></div>
+    <div class="value-card"><div class="icon">⭐</div><strong>الجودة</strong><span>معايير عالمية بفهم محلي</span></div>
+    <div class="value-card"><div class="icon">📈</div><strong>النمو</strong><span>نجاح العميل هو مقياس نجاحنا</span></div>
+  </div>
+</section>
+
+<!-- 2. Logo -->
+<section class="section" id="logo">
+  <h2>2. الشعار</h2>
+  <p>الشعار يتكون من مونوغرام <strong>DT</strong> بخط Serif أنيق مع تدرج أزرق، وكلمة <strong>DIGITAL TRACK</strong> بخط Sans-serif ومسافات واسعة.</p>
+
+  <div class="logo-showcase">
+    <div class="logo-box light"><img src="assets/logo-transparent.png" alt="Logo on white"></div>
+    <div class="logo-box dark"><img src="assets/logo-white.png" alt="Logo on dark"></div>
+    <div class="logo-box gradient"><img src="assets/logo-white.png" alt="Logo on gradient"></div>
+    <div class="logo-box light" style="grid-column:1/-1; min-height:100px;">
+      <img src="assets/logo-transparent.png" alt="Logo minimum size" style="max-width:80px;">
+      <span style="margin-right:16px; font-size:12px; color:var(--dt-gray-400);">الحد الأدنى: 80px عرضاً</span>
+    </div>
+  </div>
+
+  <h3>نسخ الشعار المتوفرة</h3>
+  <table>
+    <tr><th>الملف</th><th>الاستخدام</th></tr>
+    <tr><td>logo-primary.png</td><td>الأصل — خلفية بيضاء (مطبوعات)</td></tr>
+    <tr><td>logo-transparent.png</td><td>خلفية شفافة — ويب، سوشيال، خلفيات فاتحة</td></tr>
+    <tr><td>logo-white.png</td><td>خلفية شفافة + شعار أبيض — خلفيات داكنة</td></tr>
+  </table>
+
+  <h3>مساحة الحماية</h3>
+  <p>يجب ترك مسافة فارغة حول الشعار تعادل ارتفاع حرف <strong>D</strong> في المونوغرام من جميع الجهات.</p>
+
+  <h3>الحد الأدنى للأحجام</h3>
+  <table>
+    <tr><th>السياق</th><th>الحد الأدنى</th></tr>
+    <tr><td>مطبوعات</td><td>25 مم عرضاً</td></tr>
+    <tr><td>ويب</td><td>120 بكسل</td></tr>
+    <tr><td>فافيكون</td><td>32×32 بكسل (المونوغرام فقط)</td></tr>
+    <tr><td>سوشيال ميديا</td><td>400×400 بكسل</td></tr>
+  </table>
+
+  <h3>❌ ممنوعات استخدام الشعار</h3>
+  <div class="dont-grid">
+    <div class="dont-card"><div class="x">✕</div>تغيير الألوان</div>
+    <div class="dont-card"><div class="x">✕</div>تشويه النسب</div>
+    <div class="dont-card"><div class="x">✕</div>إضافة ظلال</div>
+    <div class="dont-card"><div class="x">✕</div>خلفية مشتتة</div>
+    <div class="dont-card"><div class="x">✕</div>تدوير الشعار</div>
+    <div class="dont-card"><div class="x">✕</div>فصل العناصر</div>
+  </div>
+</section>
+
+<!-- 3. Colors -->
+<section class="section" id="colors">
+  <h2>3. لوحة الألوان</h2>
+  <p>مستوحاة من التدرج الأزرق في الشعار. نسبة الاستخدام: <strong>70%</strong> أزرق/أبيض | <strong>20%</strong> رمادي | <strong>10%</strong> ألوان تمييز.</p>
+
+  <div class="gradient-bar">التدرج الرئيسي — Primary Gradient</div>
+
+  <div class="color-grid">
+    <div class="swatch"><div class="color" style="background:#0A1F3D"></div><div class="info"><strong>Navy 900</strong><code>#0A1F3D</code></div></div>
+    <div class="swatch"><div class="color" style="background:#0F2B5B"></div><div class="info"><strong>Navy 800</strong><code>#0F2B5B</code></div></div>
+    <div class="swatch"><div class="color" style="background:#1A3A6C"></div><div class="info"><strong>Navy 700</strong><code>#1A3A6C</code></div></div>
+    <div class="swatch"><div class="color" style="background:#1E4A8C"></div><div class="info"><strong>Blue 600</strong><code>#1E4A8C</code></div></div>
+    <div class="swatch"><div class="color" style="background:#2D5BA8"></div><div class="info"><strong>Blue 500</strong><code>#2D5BA8</code></div></div>
+    <div class="swatch"><div class="color" style="background:#3D6FD4"></div><div class="info"><strong>Blue 400</strong><code>#3D6FD4</code></div></div>
+    <div class="swatch"><div class="color" style="background:#5B8DEF"></div><div class="info"><strong>Blue 300</strong><code>#5B8DEF</code></div></div>
+    <div class="swatch"><div class="color" style="background:#D6E6FA"></div><div class="info"><strong>Blue 100</strong><code>#D6E6FA</code></div></div>
+    <div class="swatch"><div class="color" style="background:#EFF5FD"></div><div class="info"><strong>Blue 50</strong><code>#EFF5FD</code></div></div>
+    <div class="swatch"><div class="color" style="background:#06B6D4"></div><div class="info"><strong>Cyan Accent</strong><code>#06B6D4</code></div></div>
+    <div class="swatch"><div class="color" style="background:#10B981"></div><div class="info"><strong>Emerald</strong><code>#10B981</code></div></div>
+    <div class="swatch"><div class="color" style="background:#0F172A; border:1px solid #e2e8f0"></div><div class="info"><strong>Gray 900</strong><code>#0F172A</code></div></div>
+  </div>
+
+  <h3>ألوان المحتوى حسب النوع</h3>
+  <table>
+    <tr><th>النوع</th><th>الخلفية</th><th>اللون المميز</th></tr>
+    <tr><td>برمجة وتقنية</td><td>#0F2B5B</td><td>#06B6D4 سماوي</td></tr>
+    <tr><td>تسويق ونمو</td><td>#1E4A8C</td><td>#10B981 زمردي</td></tr>
+    <tr><td>عام / شركة</td><td>#EFF5FD</td><td>#3D6FD4 أزرق</td></tr>
+    <tr><td>إعلان / عرض</td><td>تدرج أزرق</td><td>#FFFFFF أبيض</td></tr>
+  </table>
+</section>
+
+<!-- 4. Typography -->
+<section class="section" id="typography">
+  <h2>4. الخطوط</h2>
+
+  <div class="type-sample">
+    <div class="label">Playfair Display — Display / المونوغرام</div>
+    <div class="type-playfair">Digital Track</div>
+  </div>
+  <div class="type-sample">
+    <div class="label">Montserrat — Headings / الشعار اللفظي</div>
+    <div class="type-montserrat">DIGITAL TRACK</div>
+  </div>
+  <div class="type-sample">
+    <div class="label">Inter — Body / النصوص الإنجليزية</div>
+    <div class="type-inter">We build custom software solutions and drive measurable digital marketing growth for Saudi businesses.</div>
+  </div>
+  <div class="type-sample">
+    <div class="label">Tajawal — Arabic / النصوص العربية</div>
+    <div class="type-tajawal">نطوّر حلولاً برمجية مخصصة ونسوّق رقمياً بعائد استثمار قابل للقياس للشركات السعودية.</div>
+  </div>
+
+  <table>
+    <tr><th>الدور</th><th>الخط</th><th>الوزن</th><th>تباعد الحروف</th></tr>
+    <tr><td>Display</td><td>Playfair Display</td><td>600–700</td><td>عادي</td></tr>
+    <tr><td>Heading</td><td>Montserrat</td><td>600–800</td><td>0.08em</td></tr>
+    <tr><td>Logo Text</td><td>Montserrat</td><td>500–600</td><td>0.35em</td></tr>
+    <tr><td>Body EN</td><td>Inter</td><td>400–500</td><td>0</td></tr>
+    <tr><td>Body AR</td><td>Tajawal</td><td>400–700</td><td>0</td></tr>
+  </table>
+</section>
+
+<!-- 5. UI Elements -->
+<section class="section" id="elements">
+  <h2>5. عناصر الواجهة</h2>
+
+  <h3>الأزرار</h3>
+  <div class="btn-row">
+    <button class="btn btn-primary">ابدأ مشروعك</button>
+    <button class="btn btn-secondary">تعرّف علينا</button>
+    <button class="btn btn-ghost">تواصل معنا</button>
+  </div>
+
+  <h3>الأنماط البصرية</h3>
+  <ul>
+    <li>خطوط متعرجة تشبه «مسار تتبع» (Track path)</li>
+    <li>نقاط متصلة (تتبع البيانات / Analytics)</li>
+    <li>شبكات خفيفة بشفافية 5%</li>
+    <li>أيقونات Outline بسمك 1.5–2px بلون #1E4A8C</li>
+  </ul>
+
+  <h3>زوايا وظلال</h3>
+  <table>
+    <tr><th>العنصر</th><th>القيمة</th></tr>
+    <tr><td>Border Radius — صغير</td><td>6px</td></tr>
+    <tr><td>Border Radius — متوسط</td><td>12px</td></tr>
+    <tr><td>Border Radius — كبير</td><td>20px</td></tr>
+    <tr><td>Shadow — خفيف</td><td>0 1px 3px rgba(15,43,91,.08)</td></tr>
+    <tr><td>Shadow — متوسط</td><td>0 4px 16px rgba(15,43,91,.12)</td></tr>
+  </table>
+</section>
+
+<!-- 6. Voice -->
+<section class="section" id="voice">
+  <h2>6. نبرة الصوت والمحتوى</h2>
+
+  <table>
+    <tr><th>نعم ✓</th><th>لا ✕</th></tr>
+    <tr><td>احترافية ودية</td><td>رسمية جافة</td></tr>
+    <tr><td>واثقة بأرقام حقيقية</td><td>مبالغة وتعميمات</td></tr>
+    <tr><td>تقنية بلغة مفهومة</td><td>مصطلحات معقدة بلا شرح</td></tr>
+    <tr><td>عربي/إنجليزي متوازن</td><td>ترجمة حرفية ركيكة</td></tr>
+  </table>
+
+  <h3>هاشتاقات مقترحة</h3>
+  <p style="color:var(--dt-blue-600); font-size:14px;">
+    #DigitalTrack &nbsp; #ديجيتال_تراك &nbsp; #تطوير_برمجيات &nbsp; #تسويق_إلكتروني &nbsp; #التحول_الرقمي &nbsp; #رؤية_2030 &nbsp; #وكالة_رقمية
+  </p>
+</section>
+
+<!-- 7. Social Media -->
+<section class="section" id="social">
+  <h2>7. السوشيال ميديا</h2>
+  <table>
+    <tr><th>المنصة</th><th>الحجم</th><th>الملف</th></tr>
+    <tr><td>صورة الملف الشخصي</td><td>400×400</td><td>logo-transparent.png</td></tr>
+    <tr><td>غلاف LinkedIn</td><td>1584×396</td><td>templates/social-cover.html</td></tr>
+    <tr><td>منشور إنستغرام</td><td>1080×1080</td><td>templates/social-post.html</td></tr>
+    <tr><td>ستوري</td><td>1080×1920</td><td>templates/social-story.html</td></tr>
+    <tr><td>هيدر تويتر/X</td><td>1500×500</td><td>templates/social-cover.html</td></tr>
+  </table>
+
+  <div class="highlight">
+    <strong>حسابات مقترحة:</strong>
+    Instagram: @digitaltrack.sa &nbsp;|&nbsp;
+    LinkedIn: linkedin.com/company/digitaltrack &nbsp;|&nbsp;
+    X: @digitaltrack_sa
+  </div>
+</section>
+
+<!-- 8. Templates -->
+<section class="section" id="templates">
+  <h2>8. القوالب الجاهزة</h2>
+  <p>افتح أي قالب في المتصفح للمعاينة والطباعة (Ctrl+P).</p>
+
+  <div class="templates-grid">
+    <a class="template-link" href="templates/business-card.html" target="_blank">
+      <div class="icon">💳</div>
+      <strong>بطاقة عمل</strong>
+      <span>90×50 مم — وجهان</span>
+    </a>
+    <a class="template-link" href="templates/letterhead.html" target="_blank">
+      <div class="icon">📄</div>
+      <strong>ترويسة مراسلات</strong>
+      <span>A4 — جاهزة للطباعة</span>
+    </a>
+    <a class="template-link" href="templates/email-signature.html" target="_blank">
+      <div class="icon">✉️</div>
+      <strong>توقيع بريد</strong>
+      <span>HTML للنسخ</span>
+    </a>
+    <a class="template-link" href="templates/social-post.html" target="_blank">
+      <div class="icon">📱</div>
+      <strong>منشور سوشيال</strong>
+      <span>1080×1080</span>
+    </a>
+    <a class="template-link" href="templates/social-cover.html" target="_blank">
+      <div class="icon">🖼️</div>
+      <strong>غلاف LinkedIn</strong>
+      <span>1584×396</span>
+    </a>
+    <a class="template-link" href="templates/social-story.html" target="_blank">
+      <div class="icon">📲</div>
+      <strong>ستوري</strong>
+      <span>1080×1920</span>
+    </a>
+    <a class="template-link" href="templates/invoice.html" target="_blank">
+      <div class="icon">🧾</div>
+      <strong>فاتورة</strong>
+      <span>A4 — قالب فاتورة</span>
+    </a>
+  </div>
+</section>
+
+</div>
+
+<footer class="footer">
+  Digital Track — دليل الهوية البصرية v1.0 &nbsp;|&nbsp; وثيقة داخلية — جميع الحقوق محفوظة © 2026
+</footer>
+
+</body>
+</html>

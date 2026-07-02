@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>ترويسة مراسلات — Digital Track</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Montserrat:wght@500;600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: #e2e8f0;
+  display: flex;
+  justify-content: center;
+  padding: 30px 20px;
+}
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  background: white;
+  box-shadow: 0 4px 24px rgba(0,0,0,.12);
+  display: flex;
+  flex-direction: column;
+}
+.header {
+  padding: 12mm 15mm 8mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1mm solid #3D6FD4;
+}
+.header img { width: 45mm; }
+.header .info {
+  text-align: left;
+  direction: ltr;
+  font-family: 'Montserrat', sans-serif;
+}
+.header .info .sub {
+  font-size: 8pt;
+  color: #64748b;
+  letter-spacing: .08em;
+  margin-top: 2mm;
+}
+.header .info .ar-sub {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 9pt;
+  color: #1E4A8C;
+  direction: rtl;
+  text-align: right;
+  margin-top: 1mm;
+}
+.content {
+  flex: 1;
+  padding: 15mm;
+  color: #334155;
+  font-size: 11pt;
+  line-height: 2;
+}
+.content .date-line {
+  text-align: left;
+  direction: ltr;
+  color: #64748b;
+  font-size: 10pt;
+  margin-bottom: 10mm;
+}
+.content .placeholder {
+  color: #94a3b8;
+  font-style: italic;
+}
+.footer {
+  padding: 6mm 15mm;
+  border-top: .3mm solid #E2E8F0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 8pt;
+  color: #64748b;
+}
+.footer .contact { direction: ltr; text-align: left; }
+.footer .contact a { color: #3D6FD4; text-decoration: none; }
+.footer .bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3mm;
+  background: linear-gradient(90deg, #0F2B5B, #3D6FD4);
+}
+.page { position: relative; padding-bottom: 3mm; }
+@media print {
+  body { background: white; padding: 0; }
+  .page { box-shadow: none; }
+  .print-hint { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div>
+<div class="page">
+  <div class="header">
+    <img src="../assets/logo-transparent.png" alt="Digital Track">
+    <div class="info">
+      <div class="sub">SOFTWARE &amp; DIGITAL MARKETING</div>
+      <div class="ar-sub">للبرمجة والتسويق الإلكتروني</div>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="date-line">التاريخ: ___/___/2026 &nbsp;&nbsp;|&nbsp;&nbsp; الرقم: DT-2026-___</div>
+
+    <p><strong>إلى:</strong> <span class="placeholder">[اسم الجهة / الشخص]</span></p>
+    <p><strong>الموضوع:</strong> <span class="placeholder">[موضوع المراسلة]</span></p>
+    <br>
+    <p>تحية طيبة وبعد،</p>
+    <br>
+    <p class="placeholder">[محتوى الرسالة هنا...]</p>
+    <br><br>
+    <p>وتفضلوا بقبول فائق الاحترام والتقدير،</p>
+    <br>
+    <p><strong>أحمد محمد العتيبي</strong><br>المدير التنفيذي — Digital Track</p>
+  </div>
+
+  <div class="footer">
+    <div>ديجيتال تراك — نبرمج. نسوّق. ننمّي.</div>
+    <div class="contact">
+      <a href="mailto:info@digitaltrack.sa">info@digitaltrack.sa</a> &nbsp;|&nbsp;
+      +966 5X XXX XXXX &nbsp;|&nbsp;
+      <a href="https://digitaltrack.sa">www.digitaltrack.sa</a>
+    </div>
+  </div>
+  <div class="bar"></div>
+</div>
+<p class="print-hint" style="text-align:center;font-size:13px;color:#64748b;margin-top:16px;">
+  للطباعة: Ctrl+P → A4 → بدون هوامش
+</p>
+</div>
+
+</body>
+</html>

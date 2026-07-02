@@ -1,0 +1,28 @@
+{
+  "brand": {
+    "name_en": "Digital Track",
+    "name_ar": "ديجيتال تراك",
+    "tagline_en": "Code. Market. Grow.",
+    "tagline_ar": "نبرمج. نسوّق. ننمّي.",
+    "description_ar": "وكالة رقمية سعودية تجمع بين تطوير البرمجيات والتسويق الإلكتروني المتكامل."
+  },
+  "colors": {
+    "navy_900": "#0A1F3D",
+    "navy_800": "#0F2B5B",
+    "blue_600": "#1E4A8C",
+    "blue_400": "#3D6FD4",
+    "blue_300": "#5B8DEF",
+    "blue_50": "#EFF5FD"
+  },
+  "typography": {
+    "display": "Playfair Display",
+    "heading": "Montserrat",
+    "body": "Inter",
+    "arabic": "Tajawal"
+  },
+  "contact": {
+    "website": "www.digitaltrack.sa",
+    "email": "info@digitaltrack.sa",
+    "phone": "+966 5X XXX XXXX"
+  }
+}

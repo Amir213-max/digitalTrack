@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>بطاقة عمل — Digital Track</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Montserrat:wght@500;600&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+@page { size: 90mm 50mm; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 40px 20px;
+}
+.label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  color: #64748b;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.card {
+  width: 90mm;
+  height: 50mm;
+  border-radius: 3mm;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,.15);
+  position: relative;
+  page-break-after: always;
+}
+
+/* Front */
+.card-front {
+  background: white;
+  padding: 5mm 6mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.card-front .top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.card-front img { width: 22mm; }
+.card-front .tagline-en {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 5.5pt;
+  color: #3D6FD4;
+  letter-spacing: .15em;
+  text-align: left;
+  direction: ltr;
+  margin-top: 2mm;
+}
+.card-front .divider {
+  height: .4mm;
+  background: linear-gradient(90deg, #3D6FD4, #D6E6FA);
+  margin: 3mm 0;
+}
+.card-front .name {
+  font-size: 11pt;
+  font-weight: 700;
+  color: #0F2B5B;
+}
+.card-front .title {
+  font-size: 8pt;
+  color: #64748b;
+  margin-bottom: 2mm;
+}
+.card-front .contact {
+  font-size: 7pt;
+  color: #334155;
+  line-height: 1.7;
+  direction: ltr;
+  text-align: left;
+}
+.card-front .contact a { color: #3D6FD4; text-decoration: none; }
+.card-front .tagline-ar {
+  font-size: 7.5pt;
+  color: #1E4A8C;
+  font-weight: 500;
+  margin-top: 1mm;
+}
+
+/* Back */
+.card-back {
+  background: linear-gradient(135deg, #0F2B5B 0%, #1E4A8C 50%, #3D6FD4 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 6mm;
+}
+.card-back img {
+  width: 28mm;
+  margin-bottom: 4mm;
+}
+.card-back .website {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9pt;
+  letter-spacing: .12em;
+  margin-bottom: 2mm;
+}
+.card-back .address {
+  font-size: 7.5pt;
+  opacity: .8;
+  margin-bottom: 4mm;
+}
+.card-back .social {
+  display: flex;
+  gap: 4mm;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 6.5pt;
+  opacity: .75;
+  letter-spacing: .05em;
+  direction: ltr;
+}
+@media print {
+  body { background: white; padding: 0; gap: 0; }
+  .label, .print-hint { display: none; }
+  .card { box-shadow: none; border-radius: 0; }
+}
+</style>
+</head>
+<body>
+
+<p class="label">الوجه الأمامي — Front</p>
+<div class="card card-front">
+  <div class="top">
+    <img src="../assets/logo-transparent.png" alt="Digital Track">
+    <div class="tagline-en">CODE. MARKET. GROW.</div>
+  </div>
+  <div class="divider"></div>
+  <div>
+    <div class="name">أحمد محمد العتيبي</div>
+    <div class="title">المدير التنفيذي | CEO</div>
+    <div class="contact">
+      <a href="mailto:ahmed@digitaltrack.sa">ahmed@digitaltrack.sa</a><br>
+      +966 5X XXX XXXX
+    </div>
+    <div class="tagline-ar">نبرمج. نسوّق. ننمّي.</div>
+  </div>
+</div>
+
+<p class="label">الوجه الخلفي — Back</p>
+<div class="card card-back">
+  <img src="../assets/logo-white.png" alt="Digital Track">
+  <div class="website">www.digitaltrack.sa</div>
+  <div class="address">الرياض، المملكة العربية السعودية</div>
+  <div class="social">
+    <span>in/digitaltrack</span>
+    <span>@digitaltrack.sa</span>
+    <span>@digitaltrack_sa</span>
+  </div>
+</div>
+
+<p class="print-hint" style="font-size:13px;color:#64748b;margin-top:8px;">
+  للطباعة: Ctrl+P → حجم مخصص 90×50 مم → بدون هوامش
+</p>
+
+</body>
+</html>

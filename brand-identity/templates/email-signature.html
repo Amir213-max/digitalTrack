@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>توقيع بريد — Digital Track</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: #f1f5f9;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+.preview-box {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.08);
+  max-width: 600px;
+  width: 100%;
+}
+.instructions {
+  max-width: 600px;
+  width: 100%;
+  background: #EFF5FD;
+  border-right: 4px solid #3D6FD4;
+  padding: 16px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #334155;
+}
+.instructions h3 { color: #0F2B5B; margin-bottom: 8px; }
+code-block {
+  display: block;
+  background: #0F172A;
+  color: #e2e8f0;
+  padding: 16px;
+  border-radius: 8px;
+  font-size: 11px;
+  overflow-x: auto;
+  max-width: 600px;
+  width: 100%;
+  white-space: pre-wrap;
+  word-break: break-all;
+  font-family: monospace;
+  direction: ltr;
+  text-align: left;
+}
+.copy-btn {
+  background: linear-gradient(135deg, #1E4A8C, #3D6FD4);
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.copy-btn:hover { opacity: .9; }
+</style>
+</head>
+<body>
+
+<div class="instructions">
+  <h3>كيفية الاستخدام</h3>
+  <p>1. اضغط «نسخ التوقيع» أدناه<br>
+  2. في Gmail: الإعدادات → التوقيع → لصق<br>
+  3. في Outlook: ملف → خيارات → البريد → التوقيعات → لصق</p>
+</div>
+
+<div class="preview-box">
+  <p style="font-size:12px;color:#94a3b8;margin-bottom:16px;">معاينة التوقيع:</p>
+
+  <!-- SIGNATURE START -->
+  <table id="signature" cellpadding="0" cellspacing="0" style="font-family:Inter,Arial,sans-serif;font-size:13px;color:#334155;border-collapse:collapse;">
+    <tr>
+      <td style="vertical-align:top;padding-left:0;">
+        <img src="../assets/logo-transparent.png" alt="Digital Track" width="80" style="display:block;">
+      </td>
+      <td style="vertical-align:top;padding-right:16px;border-right:3px solid #3D6FD4;">
+        &nbsp;
+      </td>
+      <td style="vertical-align:top;padding-right:16px;">
+        <strong style="color:#0F2B5B;font-size:15px;font-family:Tajawal,Arial,sans-serif;">أحمد محمد العتيبي</strong><br>
+        <span style="color:#64748B;font-size:12px;">المدير التنفيذي | CEO</span><br><br>
+        <strong style="color:#1E4A8C;font-family:Montserrat,Arial,sans-serif;font-size:10px;letter-spacing:0.2em;">DIGITAL TRACK</strong><br>
+        <span style="color:#64748B;font-size:11px;font-family:Tajawal,Arial,sans-serif;">نبرمج. نسوّق. ننمّي.</span><br><br>
+        <span style="font-size:12px;">
+          📧 <a href="mailto:ahmed@digitaltrack.sa" style="color:#3D6FD4;text-decoration:none;">ahmed@digitaltrack.sa</a><br>
+          📱 <span style="color:#334155;">+966 5X XXX XXXX</span><br>
+          🌐 <a href="https://digitaltrack.sa" style="color:#3D6FD4;text-decoration:none;">www.digitaltrack.sa</a>
+        </span>
+      </td>
+    </tr>
+  </table>
+  <!-- SIGNATURE END -->
+</div>
+
+<button class="copy-btn" onclick="copySignature()">نسخ التوقيع</button>
+<p id="copied" style="color:#10B981;font-size:13px;display:none;">✓ تم النسخ بنجاح!</p>
+
+<script>
+function copySignature() {
+  const sig = document.getElementById('signature');
+  const range = document.createRange();
+  range.selectNode(sig);
+  window.getSelection().removeAllRanges();
+  window.getSelection().addRange(range);
+  document.execCommand('copy');
+  window.getSelection().removeAllRanges();
+  document.getElementById('copied').style.display = 'block';
+  setTimeout(() => document.getElementById('copied').style.display = 'none', 3000);
+}
+</script>
+
+</body>
+</html>

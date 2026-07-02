@@ -1,0 +1,48 @@
+/**
+ * Digital Track — Brand Design Tokens
+ */
+
+:root {
+  --dt-navy-900: #0A1F3D;
+  --dt-navy-800: #0F2B5B;
+  --dt-navy-700: #1A3A6C;
+  --dt-blue-600: #1E4A8C;
+  --dt-blue-500: #2D5BA8;
+  --dt-blue-400: #3D6FD4;
+  --dt-blue-300: #5B8DEF;
+  --dt-blue-200: #93B8F4;
+  --dt-blue-100: #D6E6FA;
+  --dt-blue-50:  #EFF5FD;
+
+  --dt-gradient-primary: linear-gradient(135deg, #0F2B5B 0%, #1E4A8C 50%, #3D6FD4 100%);
+  --dt-gradient-hero: linear-gradient(160deg, #0A1F3D 0%, #1A3A6C 40%, #5B8DEF 100%);
+  --dt-gradient-soft: linear-gradient(135deg, #EFF5FD 0%, #D6E6FA 100%);
+
+  --dt-white: #FFFFFF;
+  --dt-gray-50: #F8FAFC;
+  --dt-gray-100: #F1F5F9;
+  --dt-gray-200: #E2E8F0;
+  --dt-gray-400: #94A3B8;
+  --dt-gray-500: #64748B;
+  --dt-gray-700: #334155;
+  --dt-gray-900: #0F172A;
+
+  --dt-accent-cyan: #06B6D4;
+  --dt-accent-emerald: #10B981;
+
+  --dt-font-display: 'Playfair Display', Georgia, serif;
+  --dt-font-heading: 'Montserrat', 'Segoe UI', sans-serif;
+  --dt-font-body: 'Inter', 'Segoe UI', sans-serif;
+  --dt-font-arabic: 'Tajawal', 'Segoe UI', sans-serif;
+
+  --dt-tracking-logo: 0.35em;
+  --dt-tracking-heading: 0.08em;
+
+  --dt-radius-sm: 6px;
+  --dt-radius-md: 12px;
+  --dt-radius-lg: 20px;
+
+  --dt-shadow-sm: 0 1px 3px rgba(15, 43, 91, 0.08);
+  --dt-shadow-md: 0 4px 16px rgba(15, 43, 91, 0.12);
+  --dt-shadow-lg: 0 12px 40px rgba(15, 43, 91, 0.16);
+}
