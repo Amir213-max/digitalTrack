@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { useLang } from '../components/useLang';
+import { useTheme } from '../components/useTheme';
 
 const translations = {
     ar: {
@@ -161,6 +162,7 @@ const projects = [
 
 export default function PortfolioPage() {
     const { lang, toggleLanguage } = useLang();
+    const { theme, toggleTheme } = useTheme();
     const t = (key) => translations[lang]?.[key] || key;
     const [filter, setFilter] = useState('all');
 
@@ -174,10 +176,10 @@ export default function PortfolioPage() {
     ];
 
     return (
-        <main className="dark-theme">
+        <main className={`${theme}-theme`}>
             <div className="glow-bg"></div>
             <div className="mesh-grid"></div>
-            <Navbar lang={lang} toggleLanguage={toggleLanguage} />
+            <Navbar lang={lang} toggleLanguage={toggleLanguage} theme={theme} toggleTheme={toggleTheme} />
 
             {/* Page Hero */}
             <section className="page-hero-section">

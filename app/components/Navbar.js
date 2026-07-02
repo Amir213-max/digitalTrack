@@ -27,7 +27,7 @@ const navTranslations = {
     }
 };
 
-export default function Navbar({ lang, toggleLanguage }) {
+export default function Navbar({ lang, toggleLanguage, theme, toggleTheme }) {
     const [isHeaderScrolled, setIsHeaderScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const pathname = usePathname();
@@ -52,11 +52,13 @@ export default function Navbar({ lang, toggleLanguage }) {
         { href: '/contact', key: 'nav_contact' },
     ];
 
+    const logoSrc = theme === 'light' ? '/assets/logo-primary.png' : '/assets/logo-white.png';
+
     return (
         <header className={`main-header ${isHeaderScrolled ? 'scrolled' : ''}`}>
             <div className="header-container">
                 <Link href="/" className="logo-area">
-                    <img src="/assets/logo-white.png" alt="Digital Track Logo" className="logo-img" />
+                    <img src={logoSrc} alt="Digital Track Logo" className="logo-img" />
                 </Link>
 
                 <nav className={`nav-menu ${isMobileMenuOpen ? 'active' : ''}`}>
@@ -76,6 +78,25 @@ export default function Navbar({ lang, toggleLanguage }) {
                 </nav>
 
                 <div className="header-actions">
+                    {/* Theme Toggle */}
+                    <button
+                        className="theme-toggle-btn"
+                        onClick={toggleTheme}
+                        aria-label="Toggle Theme"
+                        title={theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
+                    >
+                        {theme === 'dark' ? (
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="theme-svg-icon sun-svg">
+                                <circle cx="12" cy="12" r="4"></circle>
+                                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                            </svg>
+                        ) : (
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="theme-svg-icon moon-svg">
+                                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                            </svg>
+                        )}
+                    </button>
+
                     <button className="lang-switch-btn" onClick={toggleLanguage}>
                         <span className="lang-text">{lang === 'ar' ? 'EN' : 'AR'}</span>
                     </button>

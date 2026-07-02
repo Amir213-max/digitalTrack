@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { useLang } from '../components/useLang';
+import { useTheme } from '../components/useTheme';
 
 const translations = {
     ar: {
@@ -98,6 +99,7 @@ const scaleMultipliers = [1, 1.8, 3.2];
 
 export default function CalculatorPage() {
     const { lang, toggleLanguage } = useLang();
+    const { theme, toggleTheme } = useTheme();
     const t = (key) => translations[lang]?.[key] || key;
 
     const [calcType, setCalcType] = useState('web');
@@ -119,10 +121,10 @@ export default function CalculatorPage() {
     const selectedFeatures = featuresList.filter(f => features[f.key]);
 
     return (
-        <main className="dark-theme">
+        <main className={`${theme}-theme`}>
             <div className="glow-bg"></div>
             <div className="mesh-grid"></div>
-            <Navbar lang={lang} toggleLanguage={toggleLanguage} />
+            <Navbar lang={lang} toggleLanguage={toggleLanguage} theme={theme} toggleTheme={toggleTheme} />
 
             {/* Page Hero */}
             <section className="page-hero-section">

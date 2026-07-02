@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { useLang } from '../components/useLang';
+import { useTheme } from '../components/useTheme';
 
 const translations = {
     ar: {
@@ -90,6 +91,7 @@ const translations = {
 
 export default function ContactPage() {
     const { lang, toggleLanguage } = useLang();
+    const { theme, toggleTheme } = useTheme();
     const t = (key) => translations[lang]?.[key] || key;
     const [formData, setFormData] = useState({ name: '', email: '', phone: '', service: '', message: '' });
     const [isSubmitted, setIsSubmitted] = useState(false);
@@ -115,10 +117,10 @@ export default function ContactPage() {
 
     if (isSubmitted) {
         return (
-            <main className="dark-theme">
+            <main className={`${theme}-theme`}>
                 <div className="glow-bg"></div>
                 <div className="mesh-grid"></div>
-                <Navbar lang={lang} toggleLanguage={toggleLanguage} />
+                <Navbar lang={lang} toggleLanguage={toggleLanguage} theme={theme} toggleTheme={toggleTheme} />
                 <section className="contact-success-page">
                     <div className="success-page-box glass-card">
                         <div className="success-icon-lg">✅</div>
@@ -135,10 +137,10 @@ export default function ContactPage() {
     }
 
     return (
-        <main className="dark-theme">
+        <main className={`${theme}-theme`}>
             <div className="glow-bg"></div>
             <div className="mesh-grid"></div>
-            <Navbar lang={lang} toggleLanguage={toggleLanguage} />
+            <Navbar lang={lang} toggleLanguage={toggleLanguage} theme={theme} toggleTheme={toggleTheme} />
 
             {/* Page Hero */}
             <section className="page-hero-section">

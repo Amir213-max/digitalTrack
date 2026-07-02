@@ -2178,3 +2178,310 @@ body[dir="rtl"] .timeline-deliverable { border-left: none; border-right: 3px sol
     .page-cta-inner { padding: 36px 24px; }
     .contact-form-card, .contact-info-card { padding: 24px; }
 }
+
+/* ==========================================================================
+   LIGHT MODE IMPLEMENTATION
+   ========================================================================== */
+
+/* Global transition for theme swapping */
+main {
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Light Theme Overrides */
+.light-theme {
+    /* Token overrides for native color inheritance */
+    --dt-navy-900: #F3F7FC;     /* Light soft blue-grey background */
+    --dt-navy-800: #E4ECF6;     /* Card highlights and alternative sections */
+    --dt-navy-700: #D0DFEE;     /* Borders and lines */
+    --dt-white: #081B33;        /* Swap white text to dark navy for headings */
+    --dt-gray-300: #1B2F4A;     /* Swap gray-300 to darker readable blue-gray */
+    --dt-gray-400: #334862;     /* Swap gray-400 (paragraphs) to high-contrast slate */
+    --dt-gray-500: #5F7490;     /* Swap gray-500 to dark readable labels */
+    
+    /* Modify specific background elements */
+    background-color: #F3F7FC !important;
+    color: #334862 !important;
+}
+
+.light-theme body {
+    background-color: #F3F7FC !important;
+    color: #334862 !important;
+}
+
+/* Headings in light mode */
+.light-theme h1, 
+.light-theme h2, 
+.light-theme h3, 
+.light-theme h4, 
+.light-theme h5, 
+.light-theme h6 {
+    color: #081B33 !important;
+}
+
+/* Force primary button text to be white in light mode since it is on a dark gradient */
+.light-theme .btn-primary,
+.light-theme .btn-nav-cta,
+.light-theme .btn-nav-cta span,
+.light-theme .process-step-num {
+    color: #FFFFFF !important;
+}
+
+/* Tech tag legibility in light mode */
+.light-theme .tech-tag {
+    background: rgba(45, 91, 168, 0.08) !important;
+    border: 1px solid rgba(45, 91, 168, 0.2) !important;
+    color: #2D5BA8 !important;
+}
+
+/* Text Colors fallback adjustments */
+.light-theme p,
+.light-theme span:not(.theme-icon):not(.lang-text):not(.tech-tag):not(.btn-nav-cta span):not(.process-step-num),
+.light-theme li {
+    color: #334862;
+}
+
+.light-theme .page-hero-subtitle,
+.light-theme .section-subtitle,
+.light-theme .hero-subtitle {
+    color: #4B6E96 !important;
+}
+
+/* Navbar in light mode */
+.light-theme .main-header {
+    background: rgba(243, 247, 252, 0.8) !important;
+    border-bottom: 1px solid rgba(10, 31, 61, 0.08) !important;
+}
+
+.light-theme .main-header.scrolled {
+    background: rgba(243, 247, 252, 0.95) !important;
+    box-shadow: 0 4px 20px rgba(10, 31, 61, 0.05) !important;
+}
+
+.light-theme .nav-link {
+    color: #4B6E96 !important;
+}
+
+.light-theme .nav-link:hover,
+.light-theme .nav-link.active {
+    color: #2D5BA8 !important;
+}
+
+.light-theme .mobile-toggle span {
+    background: #081B33 !important;
+}
+
+/* Glass Card styling in light mode */
+.light-theme .glass-card {
+    background: rgba(255, 255, 255, 0.85) !important;
+    border: 1px solid rgba(45, 91, 168, 0.12) !important;
+    box-shadow: 0 8px 32px rgba(10, 31, 61, 0.04) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+}
+
+.light-theme .glass-card:hover {
+    border-color: rgba(45, 91, 168, 0.3) !important;
+    box-shadow: 0 12px 40px rgba(45, 91, 168, 0.08) !important;
+}
+
+/* Toggler Buttons in light mode */
+.light-theme .lang-switch-btn,
+.light-theme .theme-toggle-btn {
+    background: rgba(10, 31, 61, 0.05) !important;
+    border: 1px solid rgba(10, 31, 61, 0.1) !important;
+    color: #081B33 !important;
+}
+
+.light-theme .lang-switch-btn:hover,
+.light-theme .theme-toggle-btn:hover {
+    background: #2D5BA8 !important;
+    border-color: #2D5BA8 !important;
+    color: #FFFFFF !important;
+}
+
+/* Theme Toggler Button style */
+.theme-toggle-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--dt-white);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.theme-toggle-btn:hover {
+    background: var(--dt-blue-500);
+    border-color: var(--dt-blue-300);
+}
+
+.theme-svg-icon {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.3s ease;
+}
+
+.theme-toggle-btn:hover .theme-svg-icon {
+    transform: rotate(45deg) scale(1.1);
+}
+
+.theme-toggle-btn:hover .sun-svg {
+    stroke: #FFB900;
+}
+
+.theme-toggle-btn:hover .moon-svg {
+    stroke: #8B5CF6;
+}
+
+/* Track SVG Line in light mode */
+.light-theme .track-svg path {
+    stroke: rgba(45, 91, 168, 0.15) !important;
+}
+
+.light-theme .track-svg path.glow-path {
+    stroke: #2D5BA8 !important;
+}
+
+/* Interactive elements / Calculator in light mode */
+.light-theme .calc-option,
+.light-theme .calc-checkbox-grid label,
+.light-theme .calc-type-btn,
+.light-theme .calc-feature-item {
+    background: rgba(255, 255, 255, 0.8) !important;
+    border: 1px solid rgba(10, 31, 61, 0.1) !important;
+    color: #0A1F3D !important;
+}
+
+.light-theme .calc-option:hover,
+.light-theme .calc-type-btn:hover,
+.light-theme .calc-feature-item:hover {
+    border-color: #2D5BA8 !important;
+}
+
+.light-theme .calc-option.active,
+.light-theme .calc-type-btn.active,
+.light-theme .calc-feature-item.active {
+    background: rgba(45, 91, 168, 0.08) !important;
+    border-color: #2D5BA8 !important;
+    color: #2D5BA8 !important;
+}
+
+.light-theme .calc-result-box,
+.light-theme .calc-result-card {
+    background: rgba(10, 31, 61, 0.03) !important;
+    border: 1px solid rgba(10, 31, 61, 0.06) !important;
+}
+
+.light-theme .res-item,
+.light-theme .result-metric {
+    background: rgba(255, 255, 255, 0.9) !important;
+    border: 1px solid rgba(10, 31, 61, 0.06) !important;
+}
+
+.light-theme .res-label,
+.light-theme .metric-label {
+    color: #4B6E96 !important;
+}
+
+/* Form Inputs in light mode */
+.light-theme .form-group input,
+.light-theme .form-group textarea,
+.light-theme .contact-select {
+    background: rgba(255, 255, 255, 0.9) !important;
+    border: 1px solid rgba(10, 31, 61, 0.15) !important;
+    color: #0A1F3D !important;
+}
+
+.light-theme .form-group label {
+    color: #4B6E96 !important;
+}
+
+.light-theme .form-group input:focus ~ label,
+.light-theme .form-group input.has-val ~ label,
+.light-theme .form-group textarea:focus ~ label,
+.light-theme .form-group textarea.has-val ~ label {
+    color: #2D5BA8 !important;
+}
+
+.light-theme .contact-select option {
+    background: #FFFFFF !important;
+    color: #0A1F3D !important;
+}
+
+/* Info section list items in contact */
+.light-theme .info-item {
+    background: rgba(255, 255, 255, 0.5) !important;
+    border: 1px solid rgba(10, 31, 61, 0.05) !important;
+}
+
+/* Code visual block */
+.light-theme .visual-header {
+    background: rgba(10, 31, 61, 0.05) !important;
+    border-bottom: 1px solid rgba(10, 31, 61, 0.08) !important;
+}
+
+.light-theme .visual-body {
+    background: rgba(255, 255, 255, 0.9) !important;
+}
+
+.light-theme .visual-body code {
+    color: #0A1F3D !important;
+}
+
+/* FAQ dropdown answers */
+.light-theme .faq-answer p {
+    color: #1E3A60 !important;
+}
+
+.light-theme .faq-icon {
+    color: #2D5BA8 !important;
+}
+
+/* Grid overlay & Orbs adjustments */
+.light-theme .mesh-grid {
+    background-image: 
+        linear-gradient(to right, rgba(10, 31, 61, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(10, 31, 61, 0.03) 1px, transparent 1px) !important;
+    opacity: 0.8 !important;
+}
+
+.light-theme .glow-bg {
+    background: radial-gradient(circle 600px at var(--mouse-x, 50%) var(--mouse-y, 50%), 
+                                rgba(91, 141, 239, 0.08), 
+                                transparent 80%),
+                radial-gradient(circle 800px at 80% 20%, 
+                                rgba(6, 182, 212, 0.06), 
+                                transparent 70%) !important;
+}
+
+/* Secondary Button in light mode */
+.light-theme .btn-secondary {
+    background: rgba(10, 31, 61, 0.05) !important;
+    border: 1px solid rgba(10, 31, 61, 0.15) !important;
+    color: #0A1F3D !important;
+}
+
+.light-theme .btn-secondary:hover {
+    background: rgba(10, 31, 61, 0.1) !important;
+}
+
+/* Footer in light mode */
+.light-theme .site-footer {
+    background: rgba(10, 31, 61, 0.03) !important;
+    border-top: 1px solid rgba(10, 31, 61, 0.08) !important;
+}
+
+.light-theme .footer-copy span,
+.light-theme .footer-links a {
+    color: #4B6E96 !important;
+}
+
+.light-theme .footer-links a:hover {
+    color: #2D5BA8 !important;
+}

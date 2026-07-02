@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import { useLang } from './components/useLang';
+import { useTheme } from './components/useTheme';
 
 // ==========================================
 // Translation Dictionary (AR / EN)
@@ -283,6 +284,7 @@ const translations = {
 export default function Home() {
     // 1. Languages and Header Scrolling state
     const { lang, toggleLanguage } = useLang();
+    const { theme, toggleTheme } = useTheme();
     const [activeSection, setActiveSection] = useState('hero');
 
     // 2. Active Milestones scroll detection state
@@ -536,14 +538,14 @@ export default function Home() {
     };
 
     return (
-        <main className="dark-theme">
+        <main className={`${theme}-theme`}>
             
             {/* Background elements */}
             <div className="glow-bg"></div>
             <div className="mesh-grid"></div>
 
             {/* Navigation Header */}
-            <Navbar lang={lang} toggleLanguage={toggleLanguage} />
+            <Navbar lang={lang} toggleLanguage={toggleLanguage} theme={theme} toggleTheme={toggleTheme} />
 
 
             {/* Hero Section */}
